@@ -1,6 +1,6 @@
 # CDAC-AI-Bootcamp
 
-Coursework, practice assignments, and lab assessments completed during the CDAC AI Bootcamp, covering tabular data preprocessing, exploratory data analysis (EDA), supervised machine learning, convolutional neural networks (CNNs), and classical computer vision with OpenCV.
+Coursework, practice assignments, and lab assessments completed during the CDAC AI Bootcamp, covering tabular data preprocessing, exploratory data analysis (EDA), supervised machine learning, convolutional neural networks (CNNs), classical computer vision with OpenCV, and natural language processing (NLP) text preprocessing.
 
 ---
 
@@ -23,20 +23,27 @@ CDAC-AI-Bootcamp/
 │   ├── Lab Assesment Day 3 ts.ipynb
 │   ├── Lab_Assesment_Day3.ipynb
 │   └── Lab_Assessment_Problem_Statement_VU.pdf
-└── Day 4 Assignment/
-    ├── Assignment_Image.jpeg
-    ├── Practice_Assignment_Day_4.ipynb
-    └── Output Images/
-        ├── canny_100_200.jpg
-        ├── canny_150_250.jpg
-        ├── gaussian_3x3.jpg
-        ├── gaussian_5x5.jpg
-        ├── gaussian_7x7.jpg
-        ├── gray_slicing_with_background.jpg
-        ├── gray_slicing_without_background.jpg
-        ├── grayscale.jpg
-        ├── resized.jpg
-        └── shapes.jpg
+├── Day 4 Assignment/
+│   ├── Assignment_Image.jpeg
+│   ├── Practice_Assignment_Day_4.ipynb
+│   └── Output Images/
+│       ├── canny_100_200.jpg
+│       ├── canny_150_250.jpg
+│       ├── gaussian_3x3.jpg
+│       ├── gaussian_5x5.jpg
+│       ├── gaussian_7x7.jpg
+│       ├── gray_slicing_with_background.jpg
+│       ├── gray_slicing_without_background.jpg
+│       ├── grayscale.jpg
+│       ├── resized.jpg
+│       └── shapes.jpg
+└── Assignment-5/
+    ├── Assignment_Day_5.ipynb
+    ├── Practice Assignment 5_JIET.pdf
+    ├── product_reviews.csv
+    └── Output/
+        ├── preprocessed_product_reviews.csv
+        └── product_reviews_tfidf.csv
 ```
 
 ---
@@ -110,10 +117,24 @@ CDAC-AI-Bootcamp/
 
 ---
 
+### Day 5 Assignment — Text Preprocessing & TF-IDF (Product Reviews)
+
+- **Files:** `Assignment-5/Assignment_Day_5.ipynb`, `Assignment-5/Practice Assignment 5_JIET.pdf`, `Assignment-5/product_reviews.csv` (20 product reviews)
+- **Outputs:** `Assignment-5/Output/preprocessed_product_reviews.csv` (20 rows × 8 columns), `Assignment-5/Output/product_reviews_tfidf.csv` (20 rows × 75 term features)
+- **Tasks Covered:**
+  - Loaded 20 product reviews (`Review_ID`, `Review_Text`) into a `pandas` DataFrame.
+  - Normalized text to lowercase and stripped punctuation, numbers, and special characters using regular expressions.
+  - Tokenized cleaned reviews with `nltk.tokenize.word_tokenize` and filtered English stopwords (`nltk.corpus.stopwords`).
+  - Applied both stemming (`PorterStemmer`) and lemmatization (`WordNetLemmatizer`).
+  - Built a term-count matrix via `CountVectorizer` on lemmatized tokens and computed TF-IDF using the assignment formula ($\text{TF} = 1 + \ln(\text{count} + 1)$, $\text{IDF} = \ln(N / \text{df})$, $\text{TF-IDF} = \text{TF} \times \text{IDF}$).
+  - Exported the preprocessed text stages and TF-IDF matrix to CSV.
+
+---
+
 ## Tech Stack & Running the Code
 
-- **Languages & Libraries:** Python 3, `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `xlrd`, `tensorflow`, `opencv-python`
+- **Languages & Libraries:** Python 3, `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `xlrd`, `tensorflow`, `opencv-python`, `nltk`
 - **Environment Notes:**
   - `Day 1 Assignment/Assignment_Day_1.py` can be run locally with Python (requires `pandas`, `seaborn`, `matplotlib`, `scikit-learn`).
-  - The `.ipynb` notebooks for Days 1, 2, and 4 include `google.colab` utilities (`files.upload` / `files.download` / `cv2_imshow`) and are written primarily for **Google Colab** (for Day 2, upload `default of credit card clients.xls` to `/content`; for Day 4, upload `Assignment_Image.jpeg` when prompted).
+  - The `.ipynb` notebooks for Days 1, 2, 4, and 5 include `google.colab` utilities (`files.upload` / `files.download` / `cv2_imshow`) and are written primarily for **Google Colab** (for Day 2, upload `default of credit card clients.xls` to `/content`; for Day 4, upload `Assignment_Image.jpeg` when prompted; Day 5 embeds its CSV data directly in the notebook).
   - Day 3 notebooks use standard `tensorflow.keras` APIs and run directly in either Google Colab or a local Jupyter environment with TensorFlow installed.
